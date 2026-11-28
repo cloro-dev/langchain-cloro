@@ -1,6 +1,6 @@
 # langchain-cloro
 
-This package contains the LangChain integration for [cloro](https://cloro.dev/), the API for AI answers. cloro covers eight engines: ChatGPT, Google Search, Google News, Google AI Overview, Google AI Mode, Gemini, Bing Search and Bing AI Mode (Copilot Search in Bing). This package has tools for ChatGPT, Google Search (with AI Overview), Gemini, Bing Search and Bing AI Mode.
+This package contains the LangChain integration for [cloro](https://cloro.dev/), the API for AI answers. cloro covers nine engines: ChatGPT, Google Search, Google News, Google AI Overview, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI. This package has tools for ChatGPT, Google Search (with AI Overview), Gemini, Bing Search, Bing AI Mode and Meta AI.
 
 ## Installation
 
@@ -172,6 +172,35 @@ results = tool.invoke({
 
 The response `result` has `organicResults`, `ads` when the page has ads, `aioverview` when you ask for it and Bing shows one, and `html` when you ask for it. `organicResults`, `ads` and `aioverview` have the same shape as in `CloroGoogleSearch`. Bing Search has no `device`. A request costs 3 credits, plus 2 for a sync request, plus 2 for each page after the first, plus 2 for the AI Overview.
 
+### CloroMetaAI
+
+Get the answer that Meta AI gives to a prompt, with its sources and inline citation pills.
+
+```python
+from langchain_cloro import CloroMetaAI
+
+tool = CloroMetaAI()
+
+results = tool.invoke({"prompt": "What are the best project management tools?"})
+
+# From a US state, with the answer as Markdown
+results = tool.invoke({
+    "prompt": "best pizza near me",
+    "country": "US",
+    "state": "NY",
+    "include_markdown": True
+})
+```
+
+**Parameters:**
+- `prompt` (str, required): The prompt/query. Max 10,000 characters
+- `country` (str): ISO 3166-1 alpha-2 country code. All countries except CN and RU. Default: "US"
+- `state` (str): Two-letter US state code. Use it only with country "US". Default: None
+- `include_html` (bool): Include HTML response. Default: False
+- `include_markdown` (bool): Include markdown response. Default: False
+
+The response `result` has `text`, `sources`, `citationPills`, and `markdown` or `html` when you ask for them. A request costs 4 credits, plus 2 for a sync request, plus 2 for a US state. Meta AI gives no answer to some "best X" product prompts. Those requests fail, and a retry does not help.
+
 ### get_countries Utility
 
 Get list of supported country codes for specific AI providers.
@@ -267,6 +296,7 @@ from langchain_cloro import (
     CloroGemini,
     CloroBingAIMode,
     CloroBingSearch,
+    CloroMetaAI,
 )
 
 tools = [
@@ -275,6 +305,7 @@ tools = [
     CloroGemini(),       # For general AI queries
     CloroBingAIMode(),   # For Bing AI answers with citations
     CloroBingSearch(),   # For Bing search results with the AI Overview
+    CloroMetaAI(),       # For Meta AI answers with citations
 ]
 ```
 
@@ -286,7 +317,7 @@ Use the `get_countries()` utility to fetch supported countries:
 from langchain_cloro import get_countries
 
 # Check which countries are available for each model
-models = ["google", "chatgpt", "gemini", "bing_aimode", "bing"]
+models = ["google", "chatgpt", "gemini", "bing_aimode", "bing", "meta_ai"]
 
 for model in models:
     countries = get_countries(model=model)

@@ -6,6 +6,7 @@ from langchain_cloro.tools import (
     CloroChatGPT,
     CloroGemini,
     CloroGoogleSearch,
+    CloroMetaAI,
     CloroSearchResults,
     CloroSearchRun,
 )
@@ -17,6 +18,7 @@ __all__ = [
     "CloroGemini",
     "CloroBingAIMode",
     "CloroBingSearch",
+    "CloroMetaAI",
     "CloroSearchRun",
     "CloroSearchResults",
     "get_countries",
