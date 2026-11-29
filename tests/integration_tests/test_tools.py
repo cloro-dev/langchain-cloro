@@ -27,6 +27,7 @@ from langchain_cloro import (
     CloroChatGPT,
     CloroGemini,
     CloroGoogleSearch,
+    CloroMetaAI,
 )
 
 
@@ -138,3 +139,25 @@ class TestCloroBingSearchIntegration(ToolsIntegrationTests):
     def tool_invoke_params_example(self) -> dict[str, Any]:
         """Return example parameters for tool invocation."""
         return {"query": "best project management tools"}
+
+
+class TestCloroMetaAIIntegration(ToolsIntegrationTests):
+    """LangChain integration tests for CloroMetaAI."""
+
+    @property
+    def tool_constructor(self) -> type[CloroMetaAI]:
+        """Return the CloroMetaAI tool class."""
+        return CloroMetaAI
+
+    @property
+    def tool_constructor_params(self) -> dict[str, Any]:
+        """Return parameters for tool construction.
+
+        Uses CLORO_API_KEY from environment variable.
+        """
+        return {}
+
+    @property
+    def tool_invoke_params_example(self) -> dict[str, Any]:
+        """Return example parameters for tool invocation."""
+        return {"prompt": "What are the best project management tools?"}
