@@ -1,6 +1,6 @@
 # langchain-cloro
 
-This package contains the LangChain integration for [cloro](https://cloro.dev/), the API for AI answers. cloro covers nine engines: ChatGPT, Google Search, Google News, Google AI Overview, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI. This package has tools for ChatGPT, Google Search (with AI Overview), Gemini, Bing Search, Bing AI Mode and Meta AI.
+This package contains the LangChain integration for [cloro](https://cloro.com/), the API for AI answers. cloro covers nine engines: ChatGPT, Google Search, Google News, Google AI Overview, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI. This package has tools for ChatGPT, Google Search (with AI Overview), Gemini, Bing Search, Bing AI Mode and Meta AI.
 
 ## Installation
 
@@ -10,7 +10,7 @@ pip install langchain-cloro
 
 ## Setup
 
-You'll need a cloro API key. Get one at [https://cloro.dev](https://cloro.dev/).
+You'll need a cloro API key. Get one at [https://cloro.com](https://cloro.com/).
 
 Set the API key as an environment variable:
 
@@ -354,7 +354,7 @@ The [Publish workflow](.github/workflows/publish.yml) publishes the package to P
 
 ## API Reference
 
-For detailed API documentation, see [https://cloro.dev/docs](https://cloro.dev/docs/).
+For detailed API documentation, see [https://cloro.com/docs](https://cloro.com/docs/).
 
 ## License
 
@@ -362,6 +362,6 @@ MIT
 
 ## Links
 
-- Documentation: [https://cloro.dev/docs](https://cloro.dev/docs/)
+- Documentation: [https://cloro.com/docs](https://cloro.com/docs/)
 - Source: [https://github.com/cloro-dev/langchain-cloro](https://github.com/cloro-dev/langchain-cloro)
-- cloro API: [https://cloro.dev](https://cloro.dev/)
+- cloro API: [https://cloro.com](https://cloro.com/)

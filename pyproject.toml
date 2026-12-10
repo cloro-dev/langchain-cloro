@@ -16,8 +16,8 @@ description = "LangChain tools for cloro, the API for AI answers"
 readme = "README.md"
 
 [project.urls]
-Homepage = "https://cloro.dev"
-Documentation = "https://cloro.dev/docs"
+Homepage = "https://cloro.com"
+Documentation = "https://cloro.com/docs"
 Source = "https://github.com/cloro-dev/langchain-cloro"
 Changelog = "https://github.com/cloro-dev/langchain-cloro/releases"
 Repository = "https://github.com/cloro-dev/langchain-cloro"

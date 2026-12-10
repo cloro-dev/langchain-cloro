@@ -1,4 +1,4 @@
-"""LangChain integration for cloro.dev API."""
+"""LangChain integration for the cloro API."""
 
 from langchain_cloro.tools import (
     CloroBingAIMode,
