@@ -87,6 +87,16 @@ class CloroGoogleSearch(_CloroBaseTool):
                 "include_aioverview": True,
                 "aioverview_markdown": True
             })
+
+    Results past page 3 (phones only):
+        .. code-block:: python
+
+            tool.invoke({
+                "query": "best laptops for programming",
+                "device": "mobile",
+                "pages": 6,
+                "infinite_scroll": True
+            })
     """
 
     name: str = "cloro_google_search"
@@ -104,6 +114,7 @@ class CloroGoogleSearch(_CloroBaseTool):
         country: str = "US",
         device: str = "desktop",
         pages: int = 1,
+        infinite_scroll: bool = False,
         include_aioverview: bool = False,
         aioverview_markdown: bool = False,
         include_html: bool = False,
@@ -115,8 +126,16 @@ class CloroGoogleSearch(_CloroBaseTool):
         Args:
             query: The search query string.
             country: ISO 3166-1 alpha-2 country code. Default: "US"
-            device: Device type (desktop or mobile). Default: "desktop"
-            pages: Number of pages to scrape (1-10). Default: 1
+            device: Device type (desktop, mobile, ios or android). Default: "desktop"
+            pages: Number of pages to scrape. 1-3, or up to 10 with
+                infinite_scroll on a phone device. Google asks for sign-in on
+                page 4 and later, so more than 3 pages without infinite_scroll
+                returns a 400. Default: 1
+            infinite_scroll: Phones only (device mobile, ios or android; desktop
+                returns a 400). Loads pages 2 to `pages` below page 1, as
+                Google's phone page does when you press "More search results",
+                and returns them as one page. Every result has page 1 and
+                position counts on from 1. Default: False
             include_aioverview: Include Google AI Overview. Default: False
             aioverview_markdown: Format AI Overview as markdown. Default: False
             include_html: Include raw HTML response. Default: False
@@ -131,6 +150,8 @@ class CloroGoogleSearch(_CloroBaseTool):
             include["aioverview"] = {"markdown": aioverview_markdown}
         if include_html:
             include["html"] = True
+        if infinite_scroll:
+            kwargs["infiniteScroll"] = True
 
         params = build_google_search_params(
             query=query,
