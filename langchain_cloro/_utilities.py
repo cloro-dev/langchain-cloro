@@ -72,8 +72,9 @@ def build_google_search_params(
     Args:
         query: The search query string.
         country: ISO 3166-1 alpha-2 country code. Default: "US"
-        device: Device type (desktop or mobile). Default: "desktop"
-        pages: Number of pages to scrape (1-10). Default: 1
+        device: Device type (desktop, mobile, ios or android). Default: "desktop"
+        pages: Number of pages to scrape. 1-3, or up to 10 with infiniteScroll
+            on a phone device. Default: 1
         include: Optional flags for additional response formats.
         **kwargs: Additional parameters to pass to the API.
 

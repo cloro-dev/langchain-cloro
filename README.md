@@ -54,13 +54,22 @@ results = tool.invoke({
     "country": "US",
     "device": "desktop"
 })
+
+# Results past page 3: phones only, returned as one page
+results = tool.invoke({
+    "query": "python tutorials",
+    "pages": 6,
+    "device": "mobile",
+    "infinite_scroll": True
+})
 ```
 
 **Parameters:**
 - `query` (str, required): The search query
 - `country` (str): ISO 3166-1 alpha-2 country code. Default: "US"
-- `device` (str): "desktop" or "mobile". Default: "desktop"
-- `pages` (int): Number of pages to scrape (1-10). Default: 1
+- `device` (str): "desktop", "mobile", "ios" or "android". Default: "desktop"
+- `pages` (int): Number of pages to scrape. 1-3 on every device: Google asks for sign-in on page 4 and later, so more pages return a 400. Up to 10 with `infinite_scroll` on a phone. Default: 1
+- `infinite_scroll` (bool): Phones only (`device` "mobile", "ios" or "android"; "desktop" returns a 400). Loads pages 2 to `pages` below page 1, as Google's phone page does when you press "More search results", and returns them as one page. Every result has `page` 1 and `position` counts on from 1. Costs the same as the same number of `pages`. Default: False
 - `include_aioverview` (bool): Include Google AI Overview. Default: False
 - `aioverview_markdown` (bool): Format AI Overview as markdown. Default: False
 - `include_html` (bool): Include raw HTML response. Default: False

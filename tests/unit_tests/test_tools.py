@@ -75,6 +75,30 @@ class TestCloroGoogleSearch:
         assert "aioverview" in call_args[1]["json"]["include"]
         assert call_args[1]["json"]["include"]["aioverview"]["markdown"] is True
 
+    @patch("langchain_cloro.tools.initialize_client")
+    def test_run_with_infinite_scroll(self, mock_init: MagicMock) -> None:
+        """Test that infinite_scroll is sent as infiniteScroll only when set."""
+        mock_client = MagicMock()
+        mock_response = MagicMock()
+        mock_response.json.return_value = {"success": True}
+        mock_response.raise_for_status = MagicMock()
+        mock_client.post.return_value = mock_response
+
+        mock_init.return_value = {
+            "cloro_api_key": "test-key",
+            "client": mock_client,
+        }
+
+        tool = CloroGoogleSearch(cloro_api_key="test-api-key")
+        tool._run(query="test query", device="mobile", pages=6, infinite_scroll=True)
+        body = mock_client.post.call_args[1]["json"]
+        assert body["infiniteScroll"] is True
+        assert body["device"] == "mobile"
+        assert body["pages"] == 6
+
+        tool._run(query="test query")
+        assert "infiniteScroll" not in mock_client.post.call_args[1]["json"]
+
 
 class TestCloroChatGPT:
     """Test CloroChatGPT tool."""
