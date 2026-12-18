@@ -147,7 +147,7 @@ results = tool.invoke({
 - `include_html` (bool): Include HTML response. Default: False
 - `include_markdown` (bool): Include markdown response. Default: False
 
-The response `result` has `text`, `sources`, `citationPills`, and `markdown` or `html` when you ask for them. A request costs 4 credits, sync or async, plus 2 for a US state.
+The response `result` has `text`, `sources`, `citationPills`, and `markdown` or `html` when you ask for them. A request costs 4 credits, plus 2 for a US state.
 
 ### CloroBingSearch
 
@@ -179,7 +179,7 @@ results = tool.invoke({
 - `aioverview_markdown` (bool): Format AI Overview as markdown. Default: False
 - `include_html` (bool): Include raw HTML response. Default: False
 
-The response `result` has `organicResults`, `ads` when the page has ads, `aioverview` when you ask for it and Bing shows one, and `html` when you ask for it. `organicResults`, `ads` and `aioverview` have the same shape as in `CloroGoogleSearch`. Bing Search has no `device`. A request costs 3 credits, sync or async, plus 2 for each page after the first, plus 2 for the AI Overview.
+The response `result` has `organicResults`, `ads` when the page has ads, `aioverview` when you ask for it and Bing shows one, and `html` when you ask for it. `organicResults`, `ads` and `aioverview` have the same shape as in `CloroGoogleSearch`. Bing Search has no `device`. A request costs 3 credits, plus 2 for each page after the first, plus 2 for the AI Overview.
 
 ### CloroMetaAI
 
@@ -208,7 +208,7 @@ results = tool.invoke({
 - `include_html` (bool): Include HTML response. Default: False
 - `include_markdown` (bool): Include markdown response. Default: False
 
-The response `result` has `text`, `sources`, `citationPills`, and `markdown` or `html` when you ask for them. A request costs 4 credits, sync or async, plus 2 for a US state. Meta AI gives no answer to some "best X" product prompts. Those requests fail, and a retry does not help.
+The response `result` has `text`, `sources`, `citationPills`, and `markdown` or `html` when you ask for them. A request costs 4 credits, plus 2 for a US state. Meta AI gives no answer to some "best X" product prompts. Those requests fail, and a retry does not help.
 
 ### get_countries Utility
 
